@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette - premium dark (THINK FORTE) */
+  /* NOTE: do not name this token "base" - it collides with Tailwind's
+     built-in text-base font-size utility and turns text black-on-black. */
+  --color-canvas: #0a0a0a;
+  --color-surface: #121212;
+  --color-elevated: #1a1a1a;
+  --color-line: #2a2a2a;
+  --color-line-strong: #3a3a3a;
+  --color-muted: #b0b0b0;
+  /* Bumped from #6f6f6f to meet WCAG AA (>=4.5:1) on dark surfaces */
+  --color-faint: #8a8a8a;
+  --color-fg: #f6f6f6;
+  --color-accent: #c2a079;
+  --color-accent-soft: #d8c2a4;
+
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  --shadow-soft: 0 20px 60px -20px rgba(0, 0, 0, 0.7);
+
+  --tracking-wide-brand: 0.18em;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Offset in-page anchor jumps so targets clear the sticky header */
+    scroll-padding-top: 6rem;
+  }
+
+  /* Honour users who prefer reduced motion across the whole site */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #0a0a0a;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-canvas);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-line-strong);
+    border-radius: 9999px;
+    border: 2px solid var(--color-canvas);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-faint);
+  }
+
+  h1, h2, h3, h4 {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  .container-tf {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-tf {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Brand eyebrow label */
+  .eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: var(--tracking-wide-brand);
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  /* Subtle top hairline used across sections */
+  .hairline {
+    border-top: 1px solid var(--color-line);
+  }
+
+  /* Grain / texture overlay for hero richness */
+  .noise-overlay {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 0
+    );
+    background-size: 4px 4px;
+  }
+
+  .link-underline {
+    position: relative;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 1px;
+    width: 0;
+    background: currentColor;
+    transition: width 0.3s ease;
+  }
+  .link-underline:hover::after {
+    width: 100%;
+  }
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
